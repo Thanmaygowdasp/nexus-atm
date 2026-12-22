@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ATM | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <h1>NEXUS<span>ATM</span></h1>
+            <button onclick="logout()">LOGOUT</button>
+        </header>
+
+        <h2>ATM Dashboard</h2>
+        <p class="subtitle">Manage your banking activities</p>
+
+        <div class="balance-card">
+            <p>AVAILABLE BALANCE</p>
+            <h1 id="balance">₹ 0.00</h1>
+            <span id="accountDisplay"></span>
+
+            <div class="dashboard-message">
+                <p id="message"></p>
+            </div>
+        </div>
+
+        <div class="cash-status-card">
+            <div>
+                <h3>ATM CASH AVAILABILITY</h3>
+                <p id="cashStatus">Checking ATM status...</p>
+            </div>
+
+            <h2 id="atmCash">₹ 0.00</h2>
+        </div>
+
+
+        <div class="dashboard-grid">
+            <div class="action-card">
+                <h3>Deposit Money</h3>
+                <input type="number" id="depositAmount" placeholder="Enter amount">
+                <button onclick="depositMoney()">DEPOSIT</button>
+            </div>
+
+            <div class="action-card">
+                <h3>Withdraw Money</h3>
+                <input type="number" id="withdrawAmount" placeholder="Enter amount">
+                <button onclick="withdrawMoney()">WITHDRAW</button>
+            </div>
+
+            <div class="action-card">
+                <h3>Transaction History</h3>
+                <button onclick="getTransactions()">VIEW HISTORY</button>
+            </div>
+
+            <div class="pin-controls">
+                <button class="pin-toggle" onclick="togglePinPanel()">
+                    🔐 CHANGE PIN
+                </button>
+
+                <div class="pin-panel" id="pinPanel" style="display: none;">
+                    <h3>Update Your ATM PIN</h3>
+
+                    <input type="password" id="oldPin" placeholder="Current PIN" maxlength="4">
+
+                    <input type="password" id="newPin" placeholder="New PIN" maxlength="4">
+
+                    <button onclick="changePin()">UPDATE PIN</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3>Recent Transactions</h3>
+            <div id="transactions"></div>
+        </div>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

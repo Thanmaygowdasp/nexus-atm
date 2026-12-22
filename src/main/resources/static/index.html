@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ATM | Next Generation Banking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="brand">
+            <h1>NEXUS<span>ATM</span></h1>
+            <p>NEXT GENERATION BANKING</p>
+        </div>
+
+        <div class="login-box">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Access your banking dashboard</p>
+
+            <div class="register-link">
+                <p>Don't have an account?</p>
+                <button type="button" onclick="showRegistration()">
+                    CREATE NEW ACCOUNT
+                </button>
+            </div>
+
+            <div class="registration-box" id="registrationBox" style="display: none;">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join NEXUS ATM Banking</p>
+
+                <form id="registrationForm">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your name" required>
+
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter email" required>
+
+                    <label>Account Number</label>
+                    <input type="text" id="newAccountNumber" placeholder="Create account number" required>
+
+                    <label>ATM PIN</label>
+                    <input type="password" id="newCustomerPin" placeholder="Create 4-digit PIN" maxlength="4"
+                        inputmode="numeric" required>
+
+                    <button type="submit">CREATE ACCOUNT</button>
+                </form>
+
+                <button type="button" onclick="showLogin()" class="back-button">
+                    BACK TO LOGIN
+                </button>
+            </div>
+
+
+
+            <form id="loginForm">
+                <label>Account Number</label>
+                <input type="text" id="accountNumber" placeholder="Enter account number" required>
+
+                <label>ATM PIN</label>
+                <input type="password" id="pin" placeholder="Enter 4-digit PIN" maxlength="4" inputmode="numeric"
+                    required>
+
+                <button type="submit">ACCESS ACCOUNT</button>
+                <p id="message"></p>
+            </form>
+        </div>
+
+        <footer>SMART • SECURE • INTERACTIVE</footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
